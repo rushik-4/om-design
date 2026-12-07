@@ -1,0 +1,105 @@
+{
+ "brand": "OM Designs",
+ "tagline": "Create · Design · Impact",
+ "whatsapp": "",
+ "email": "hello@omdesigns.example",
+ "domain": "omdesigns.in",
+ "endpoint": "",
+ "allowPendingPublish": true,
+ "packages": [
+  {
+   "id": "basic",
+   "name": "Basic",
+   "tier": "basic",
+   "price": 599,
+   "pop": false,
+   "features": [
+    "Selected invitation templates",
+    "Couple details & wedding events",
+    "Shareable invitation link",
+    "Envelope opening & scroll story",
+    "English, Marathi, Hindi & Gujarati"
+   ]
+  },
+  {
+   "id": "premium",
+   "name": "Premium",
+   "tier": "premium",
+   "price": 999,
+   "pop": true,
+   "features": [
+    "All premium templates",
+    "Custom photographs & gallery",
+    "Animated sections",
+    "Multiple events",
+    "Background music option"
+   ]
+  },
+  {
+   "id": "signature",
+   "name": "Signature",
+   "tier": "signature",
+   "price": 1599,
+   "pop": false,
+   "features": [
+    "Every Signature design",
+    "Advanced animations & illustrations",
+    "Custom design editing",
+    "Personalised URL",
+    "Priority support"
+   ]
+  }
+ ],
+ "coupons": [
+  {
+   "code": "WELCOME10",
+   "pct": 10,
+   "on": true
+  }
+ ],
+ "pay": {
+  "demo": {
+   "on": true,
+   "label": "Test payment (demo mode)"
+  },
+  "upi": {
+   "on": true,
+   "name": "OM Designs",
+   "active": 0,
+   "accounts": [
+    {
+     "label": "GPay 8767939756",
+     "id": ""
+    },
+    {
+     "label": "GPay 8767397562",
+     "id": ""
+    }
+   ]
+  },
+  "razorpay": {
+   "on": false,
+   "key": ""
+  },
+  "bank": {
+   "on": false,
+   "active": 0,
+   "accounts": [
+    {
+     "holder": "OM Designs",
+     "acc": "",
+     "ifsc": "",
+     "bank": ""
+    }
+   ]
+  },
+  "link": {
+   "on": false,
+   "label": "Pay by card (payment link)",
+   "url": ""
+  },
+  "wa": {
+   "on": true
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}OM Designs — Admin{% endblock %}
+{% block page %}admin{% endblock %}
+{% block libs %}<script src="/static/js/qr.js"></script>{% endblock %}
+{% block vars %}<script>window.OM_ADMIN={{ admin_path|tojson }};</script>{% endblock %}

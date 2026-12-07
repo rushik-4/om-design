@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block page %}invitation{% endblock %}
+{% block vars %}<script>window.OM_INV={{ inv|tojson|safe }};</script>{% endblock %}

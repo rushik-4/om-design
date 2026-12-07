@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}OM Designs — Digital Wedding Invitations{% endblock %}</title>
+<meta name="description" content="OM Designs creates animated, scrollable Indian wedding invitation websites — Marathi, Punjabi, Rajasthani, Gujarati, South Indian and more.">
+<link rel="icon" href="/static/img/logo.webp">
+{% if noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+{% include '_fonts.html' %}
+<link rel="stylesheet" href="/static/css/inv.css">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body><div id="app"></div>
+{% block vars %}{% endblock %}
+<script src="/static/js/images.js"></script>
+<script src="/static/js/art.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/i18n2.js"></script>
+<script src="/static/js/designs.js"></script>
+<script src="/static/js/inv.js"></script>
+{% block libs %}{% endblock %}
+<script src="/static/js/common.js"></script>
+<script src="/static/js/fx.js" defer></script>
+<script src="/static/js/pages/{% block page %}home{% endblock %}.js"></script>
+</body></html>
