@@ -15,7 +15,7 @@ function pageCheckout() {
   const pre = pk.find(p => p.id === q.get('pkg'));
   const st = { pkg: (pre && TIER_RANK[pre.tier] >= rq ? pre : (pk.find(p => TIER_RANK[p.tier] === Math.max(rq, TIER_RANK[q.get('need')] || 0)) || pk[0])).id, coupon: '', method: null };
   const P = S.pay;
-  const methods = [['demo', 'Test payment', P.demo.on], ['upi', 'UPI / QR', P.upi.on], ['razorpay', 'Card · Netbanking · Wallet', P.razorpay.on && Store.db.flags.razorpay], ['bank', 'Bank transfer', P.bank.on], ['link', P.link.label || 'Payment link', P.link.on && P.link.url], ['wa', 'Pay later via WhatsApp', P.wa.on && S.whatsapp]].filter(m => m[2]);
+  const methods = [['upi', 'UPI / QR', P.upi.on], ['razorpay', 'Card · Netbanking · Wallet', P.razorpay.on && Store.db.flags.razorpay], ['bank', 'Bank transfer', P.bank.on], ['link', P.link.label || 'Payment link', P.link.on && P.link.url], ['wa', 'Pay later via WhatsApp', P.wa.on && S.whatsapp]].filter(m => m[2]);
   st.method = methods[0] && methods[0][0];
   const n = plan ? { b: 'Package purchase', g: '' } : names(inv, 'en');
   const draw = () => {
@@ -41,10 +41,7 @@ function payBody(inv, pkg, pr, m, P, S) {
   const box = $('#pmbody'); if (!box || !m) { if (box) box.innerHTML = '<div class="msgbox err">No payment method is enabled. The owner can enable methods in Admin → Payment settings.</div>'; return; }
   const ref = `<div class="fld" style="margin-top:14px"><label>Transaction / UTR reference</label><input class="k-in" id="pref" placeholder="12-digit UTR or reference no."></div>`;
   const pending = `<div class="msgbox info">Your payment is marked <b>pending</b> until the OM Designs team verifies it (usually within a few hours). Editing unlocks as soon as it is accepted — you can preview all designs meanwhile. We have been notified by email.</div>`;
-  if (m === 'demo') {
-    box.innerHTML = `<div class="msgbox info">Demo mode: no money moves. Use this to try the full publish flow. The owner turns demo mode off in Admin → Payment settings before going live.</div><button class="k-btn gold" id="go">Pay ${INR(pr.total)} (test)</button>`;
-    $('#go').onclick = () => afterPay(inv, pkg, makePayment(inv, pkg, 'demo', 'paid', 'TEST-' + Date.now().toString(36).toUpperCase(), pr, { test: true }));
-  } else if (m === 'upi') {
+  if (m === 'upi') {
     const vpa = upiVpa(P.upi);
     if (!vpa) { box.innerHTML = `<div class="msgbox info">UPI QR is being activated. Please pay on GPay / PhonePe to <b>${esc((P.upi.accounts || []).map(a => a.label || a.id).filter(Boolean).join(' or ') || 'the number shown on WhatsApp')}</b> (OM Designs) and enter the UTR below, or choose another method.</div>${ref}${pending}<button class="k-btn gold" id="go">I have paid ${INR(pr.total)}</button>`; }
     else {
